@@ -1,4 +1,4 @@
-# The applications Dot takes from their own developers into the `dot-apps` pacman repository,
+# The applications Dot takes from their own developers into the `orbital-apps` pacman repository,
 # because Arch does not package them. Each one is the developer's own Arch package, taken from
 # its GitHub release, checked against the developer's signing key and against the rule that a
 # store application brings no toolkit runtime Dot does not ship (see `allowed_depends`).

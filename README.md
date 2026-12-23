@@ -1,6 +1,6 @@
-# dot-apps packages
+# orbital-apps packages
 
-The `dot-apps` pacman repository of the Dot Store: applications Arch does not package, taken
+The `orbital-apps` pacman repository of the Dot Store: applications Arch does not package, taken
 from their own developers. Dot does not build or change them. Each one is the developer's own
 Arch package from its GitHub release, accepted only when
 
@@ -13,14 +13,14 @@ Arch package from its GitHub release, accepted only when
 
 The signatures are checked here, in CI; the repository publishes the packages and a database
 with their SHA-256, as Dot's own nightly repository does. Checking the developer's signature on
-the user's machine as well needs a `dot-apps` keyring package (not made yet).
+the user's machine as well needs a `orbital-apps` keyring package (not made yet).
 
 Today: the 16 Craft Apps of [ArtCraft](https://getartcraft.com/apps) (MIT OR Apache-2.0).
 
 ```
-[dot-apps]
+[orbital-apps]
 SigLevel = Optional TrustAll
-Server = https://github.com/dot-linux-apps/packages/releases/download/dot-apps
+Server = https://github.com/dot-linux-apps/packages/releases/download/orbital-apps
 ```
 
 ## Layout
@@ -34,7 +34,7 @@ tools/ci-update.sh       what the Update workflow runs in an Arch container
 ```
 
 The manual **Update** workflow builds the repository; with *publish* it replaces the
-`dot-apps` release, uploading only the packages that changed. `dot-apps-appstream.tar.gz` in
+`orbital-apps` release, uploading only the packages that changed. `orbital-apps-appstream.tar.gz` in
 that release is read by the store's catalogue ([dot-linux-apps/store](https://github.com/dot-linux-apps/store)).
 
 Run locally on Arch (needs gpg, bsdtar and repo-add):

@@ -1,7 +1,7 @@
 #!/bin/bash
-# Builds the dot-apps repository inside an Arch Linux container (the Update workflow runs it):
+# Builds the orbital-apps repository inside an Arch Linux container (the Update workflow runs it):
 #   docker run --rm -e GH_TOKEN -v "$PWD:/work" -w /work archlinux:latest bash tools/ci-update.sh
-# Writes out/: the packages, their signatures, dot-apps.db/.files, dot-apps-appstream.tar.gz and
+# Writes out/: the packages, their signatures, orbital-apps.db/.files, orbital-apps-appstream.tar.gz and
 # manifest.json.
 set -euo pipefail
 

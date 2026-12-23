@@ -2,13 +2,13 @@ name: Update
 
 # Manual only. Takes the latest signed release of every package in sources.toml, checks it
 # (signature by the pinned key, name, architecture, dependencies, store metadata) and, with
-# `publish`, makes it the `dot-apps` release that Dot's pacman reads. Packages already in the
+# `publish`, makes it the `orbital-apps` release that Dot's pacman reads. Packages already in the
 # release are not uploaded again; packages no longer in the repository are removed from it.
 on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish as the dot-apps release (the pacman repository)
+        description: Publish as the orbital-apps release (the pacman repository)
         type: boolean
         default: false
 
@@ -34,29 +34,29 @@ jobs:
           name: metadata
           path: |
             out/manifest.json
-            out/dot-apps.db
-            out/dot-apps-appstream.tar.gz
+            out/orbital-apps.db
+            out/orbital-apps-appstream.tar.gz
 
-      - name: Publish the dot-apps release
+      - name: Publish the orbital-apps release
         if: ${{ inputs.publish }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release view dot-apps >/dev/null 2>&1 || gh release create dot-apps --latest=false \
-            --title "dot-apps repository" \
-            --notes "The dot-apps pacman repository of the Dot Store: developers' own signed Arch packages, checked by the Update workflow. Server = https://github.com/dot-linux-apps/packages/releases/download/dot-apps"
-          have=$(gh release view dot-apps --json assets --jq '.assets[].name')
+          gh release view orbital-apps >/dev/null 2>&1 || gh release create orbital-apps --latest=false \
+            --title "orbital-apps repository" \
+            --notes "The orbital-apps pacman repository of the Dot Store: developers' own signed Arch packages, checked by the Update workflow. Server = https://github.com/dot-linux-apps/packages/releases/download/orbital-apps"
+          have=$(gh release view orbital-apps --json assets --jq '.assets[].name')
           new=()
           for f in out/*.pkg.tar.zst; do
             grep -qxF "$(basename "$f")" <<<"$have" || new+=("$f")
           done
-          if [ ${#new[@]} -gt 0 ]; then gh release upload dot-apps "${new[@]}"; fi
-          gh release upload dot-apps out/dot-apps.db out/dot-apps.files out/dot-apps.db.tar.gz \
-            out/dot-apps.files.tar.gz out/dot-apps-appstream.tar.gz out/manifest.json --clobber
+          if [ ${#new[@]} -gt 0 ]; then gh release upload orbital-apps "${new[@]}"; fi
+          gh release upload orbital-apps out/orbital-apps.db out/orbital-apps.files out/orbital-apps.db.tar.gz \
+            out/orbital-apps.files.tar.gz out/orbital-apps-appstream.tar.gz out/manifest.json --clobber
           for a in $have; do
             case "$a" in *.pkg.tar.zst|*.pkg.tar.zst.sig)
-              [ -e "out/$a" ] || gh release delete-asset dot-apps "$a" --yes ;;
+              [ -e "out/$a" ] || gh release delete-asset orbital-apps "$a" --yes ;;
             esac
           done
           echo "uploaded ${#new[@]} new files"

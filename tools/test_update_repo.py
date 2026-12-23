@@ -84,7 +84,7 @@ class Collection(unittest.TestCase):
     def test_collection(self):
         c = ur.collection_component(self.METAINFO, "p", "p.png")
         root = ET.fromstring(ur.collection_xml([c]))
-        self.assertEqual((root.tag, root.get("origin")), ("components", "dot-apps"))
+        self.assertEqual((root.tag, root.get("origin")), ("components", "orbital-apps"))
         self.assertEqual(root.find("component/pkgname").text, "p")
 
 

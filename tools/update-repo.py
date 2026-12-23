@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the `dot-apps` pacman repository from the developers' own signed Arch packages.
+"""Builds the `orbital-apps` pacman repository from the developers' own signed Arch packages.
 
     tools/update-repo.py --out DIR [--sources sources.toml] [--downloads DIR]
 
@@ -12,9 +12,9 @@ downloads <repo>-<version>-linux-x86_64.pkg.tar.zst and its .sig, and accepts it
 - it depends on nothing outside `allowed_depends` (no toolkit runtime Dot does not ship);
 - it carries an AppStream metainfo file and a 128x128 PNG icon for the store.
 
-Writes to --out: the packages (signatures checked, not republished), the repository database (dot-apps.db,
-dot-apps.files, made by repo-add), dot-apps-appstream.tar.gz (an AppStream collection with the
-same layout as Arch's: xml/dot-apps.xml.gz and icons/dot-apps/128x128/<package>.png, read by
+Writes to --out: the packages (signatures checked, not republished), the repository database (orbital-apps.db,
+orbital-apps.files, made by repo-add), orbital-apps-appstream.tar.gz (an AppStream collection with the
+same layout as Arch's: xml/orbital-apps.xml.gz and icons/orbital-apps/128x128/<package>.png, read by
 the store's catalogue builder) and manifest.json (what was taken, from where, signed by whom).
 Every problem is reported; the exit status is 1 when there is any, and nothing is written.
 
@@ -37,7 +37,7 @@ import tomllib
 import urllib.request
 import xml.etree.ElementTree as ET
 
-REPO = "dot-apps"
+REPO = "orbital-apps"
 ASSET_RE = re.compile(r"^(?P<repo>[A-Za-z0-9._-]+)-(?P<version>[0-9][A-Za-z0-9._+~-]*)-linux-x86_64\.pkg\.tar\.zst$")
 ICON_SIZE = "128x128"
 
@@ -191,7 +191,7 @@ def build(root, out, downloads, sources):
     allowed, keys, packages = read_sources(os.path.join(root, sources), problems)
     if problems:
         return problems
-    work = tempfile.mkdtemp(prefix="dot-apps-")
+    work = tempfile.mkdtemp(prefix="orbital-apps-")
     try:
         homes = keyrings(root, keys, work)
         taken, components, icons = [], [], {}
@@ -250,7 +250,7 @@ def build(root, out, downloads, sources):
         os.makedirs(out, exist_ok=True)
         # Only the packages: the developer's signatures were checked above, and a .sig next to a
         # package would make repo-add embed it, so pacman on Dot would ask for a key its keyring
-        # does not hold. Until a dot-apps keyring package exists, pacman checks the database's
+        # does not hold. Until a orbital-apps keyring package exists, pacman checks the database's
         # SHA-256 (as for Dot's nightly repository).
         for entry in taken:
             shutil.copyfile(os.path.join(downloads, entry["file"]), os.path.join(out, entry["file"]))
@@ -284,7 +284,7 @@ def main():
     parser.add_argument("--downloads", default=None)
     parser.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     args = parser.parse_args()
-    downloads = args.downloads or tempfile.mkdtemp(prefix="dot-apps-dl-")
+    downloads = args.downloads or tempfile.mkdtemp(prefix="orbital-apps-dl-")
     os.makedirs(downloads, exist_ok=True)
     problems = build(args.root, args.out, downloads, args.sources)
     if problems:
