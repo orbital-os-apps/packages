@@ -20,7 +20,7 @@ Today: the 16 Craft Apps of [ArtCraft](https://getartcraft.com/apps) (MIT OR Apa
 ```
 [orbital-apps]
 SigLevel = Optional TrustAll
-Server = https://github.com/dot-linux-apps/packages/releases/download/orbital-apps
+Server = https://github.com/orbitalos-apps/packages/releases/download/orbital-apps
 ```
 
 ## Layout
@@ -35,7 +35,7 @@ tools/ci-update.sh       what the Update workflow runs in an Arch container
 
 The manual **Update** workflow builds the repository; with *publish* it replaces the
 `orbital-apps` release, uploading only the packages that changed. `orbital-apps-appstream.tar.gz` in
-that release is read by the store's catalogue ([dot-linux-apps/store](https://github.com/dot-linux-apps/store)).
+that release is read by the store's catalogue ([orbitalos-apps/store](https://github.com/orbitalos-apps/store)).
 
 Run locally on Arch (needs gpg, bsdtar and repo-add):
 
