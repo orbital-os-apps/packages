@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           gh release view orbital-apps >/dev/null 2>&1 || gh release create orbital-apps --latest=false \
             --title "orbital-apps repository" \
-            --notes "The orbital-apps pacman repository of the Dot Store: developers' own signed Arch packages, checked by the Update workflow. Server = https://github.com/orbitalos-apps/packages/releases/download/orbital-apps"
+            --notes "The orbital-apps pacman repository of the Dot Store: developers' own signed Arch packages, checked by the Update workflow. Server = https://github.com/orbital-os-apps/packages/releases/download/orbital-apps"
           have=$(gh release view orbital-apps --json assets --jq '.assets[].name')
           new=()
           for f in out/*.pkg.tar.zst; do
